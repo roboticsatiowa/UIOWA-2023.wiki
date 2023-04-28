@@ -1,32 +1,33 @@
-# Overview
-The codebase for the University of Iowa Robotics club is designed to control a rover that the club builds each year. The primary goal of the code is to enable the rover to complete various tasks and challenges at the Canadian International Rover Competition (CIRC). The code is written in Python and uses ROS2 Humble to run the code.
+# University of Iowa Robotics 2023
 
-# Installation
-Before running the code, you will need to ensure that you have the necessary dependencies installed. These include:
+This repository contains the code for the University of Iowa Robotics Club's rover, which competes in international competitions such as the Canadian International Rover Challenge (CIRC). The rover is designed to perform a variety of tasks, including autonomous navigation, moving an arm, streaming webcam feeds, utilizing camera vision for autonomy, wirelessly connecting to beacons, and receiving GPS data.
 
-ROS2 Humble: ROS2 is a software framework for robot software development. ROS2 Humble is the specific version used by the University of Iowa Robotics club's codebase. You can install ROS2 Humble by following the instructions on the official ROS2 website: https://docs.ros.org/en/humble/Installation.html
+## Components and Sensors
 
-Python: Python is a high-level programming language that is commonly used in robotics. You can download Python from the official Python website: https://www.python.org/downloads/
+The rover is equipped with a GPS sensor, four cameras, and various science-related equipment. The code is structured into two main folders: `rover` and `homebase`.
 
-Once you have installed ROS2 Humble and Python, you can clone the repository using the following command:
+- `rover`: Contains the code for the rover itself, which includes various ROS2 publishers and subscribers.
+- `homebase`: Contains the code for the "Mission Control" component, which also includes various ROS2 publishers and subscribers.
 
-`git clone https://github.com/roboticsatiowa/UIOWA-2023.git`
+The code is primarily written in Python and runs on a ROS2 (Robot Operating System 2) environment.
 
-# Usage
-To use the code, you will need to have a basic understanding of ROS2 and how it works. ROS2 is a complex software framework that is used to develop and run robot software. If you are new to ROS2, it is recommended that you start with the ROS2 tutorials on the official ROS2 website: https://docs.ros.org/en/humble/Tutorials.html
+## Setup and Deployment
 
-Once you have a basic understanding of ROS2, you can start running the University of Iowa Robotics club's codebase by following these steps:
+To set up and deploy the code, follow these steps:
 
-Open a terminal and navigate to the directory where you cloned the repository.
+1. Install ROS2 Humble by following the instructions in the [official documentation](https://docs.ros.org/en/humble/Installation.html).
+2. Clone the repository: `https://github.com/pastachilli/22-23-Robotics`
+3. Ensure that your environment is properly set up by sourcing the ROS2 installation: `source /opt/ros/humble/setup.bash`
+4. Create a new ROS2 workspace if you haven't already: `mkdir -p ~/ros2_ws/src`
+5. Navigate to the `src` directory in your ROS2 workspace: `cd ~/ros2_ws/src`
+6. Create a new package directory for the rover or homebase code, e.g., `mkdir rover_package && cd rover_package`
+7. Copy or symlink the `rover` or `homebase` directory from the cloned repository into the package directory: `cp -r /path/to/cloned/repo/rover .` or `cp -r /path/to/cloned/repo/homebase .`
+8. Create a `setup.py` file in the package directory, specifying the entry points for the ROS2 nodes, and any other necessary configurations.
+9. Create a `package.xml` file in the package directory, providing package metadata, dependencies, and any other necessary information.
+10. Navigate back to the root of your ROS2 workspace: `cd ~/ros2_ws`
+11. Build the workspace: `colcon build`
+12. Source the workspace: `source install/setup.bash`
+13. Launch the desired ROS2 nodes using the `ros2 launch` command, specifying the appropriate launch files for your use case.
 
-Build the code using the following command:
-
-`colcon build`
-
-This command will compile the code and generate the necessary binaries.
-
-Source the setup file using the following command:
-
-`source install/setup.bash`
-This command sets up your environment variables to include the necessary ROS2 packages.
+_TODO_: Add information on external libraries and dependencies once they are provided.
 
